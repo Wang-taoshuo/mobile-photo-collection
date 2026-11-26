@@ -1,0 +1,12 @@
+.env
+.env.*
+.venv/
+.demo-data/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
+.DS_Store
