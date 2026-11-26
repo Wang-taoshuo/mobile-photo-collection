@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色卡採集工作站 · Mobile Photo Collection</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+<header><div class="top"><strong>色卡採集工作站</strong><span id="operator">連線中</span></div></header>
+<main>
+  <section class="overview">
+    <div><p class="label">已收件任務</p><strong id="progress">—</strong></div>
+    <progress id="bar" value="0" max="4" aria-label="收件進度"></progress>
+  </section>
+  <section class="panel" id="pick">
+    <div class="line"><h1>領取色卡</h1><button class="link" id="refresh">更新狀態</button></div>
+    <p>選一張手邊可用的色卡，完成後歸還給下一位。</p>
+    <div id="choices"></div>
+  </section>
+  <section class="panel" id="capture" hidden>
+    <div class="line"><h1 id="subject"></h1><button class="link" id="release">歸還色卡</button></div>
+    <p id="instruction"></p>
+    <canvas id="preview" width="640" height="320" role="img" aria-label="電腦繪製的色卡與底紙示意圖"></canvas>
+    <div class="actions"><button class="primary" id="take">擷取示意圖</button><button id="retake">重拍上一張</button></div>
+  </section>
+  <section class="panel">
+    <div class="line"><h2>收件紀錄</h2><span id="queue" class="count">待傳 0</span></div>
+    <p id="notice" role="status" aria-live="polite">正在取得任務。</p>
+    <ul id="receipts"></ul>
+    <div class="controls"><label><input type="checkbox" id="pause"> 暫停傳送</label><button class="link" id="retry" disabled>重送暫存</button></div>
+  </section>
+</main>
+</html>
